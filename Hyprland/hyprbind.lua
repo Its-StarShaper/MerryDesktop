@@ -11,23 +11,38 @@ local lockscreen = "qs -p \"/opt/merrydesktop/shell/lockscreen/shell.qml\""
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind("CONTROL + ALT + T", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + ESCAPE", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(terminal, termfile)) -- opens file manager
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + Q", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lockscreen))
 
+--------------------------------
+-- Window Management Keybinds --
+
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + A", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + D", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + W", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + S", hl.dsp.focus({ direction = "down" }))
+
+-- Move windows with mainMod + gaming arrow keys (it just made sense)
+hl.bind("SUPER + left", hl.dsp.window.move({ direction = "left" }))
+hl.bind("SUPER + down", hl.dsp.window.move({ direction = "down" }))
+hl.bind("SUPER + up", hl.dsp.window.move({ direction = "up" }))
+hl.bind("SUPER + right", hl.dsp.window.move({ direction = "right" }))
+
+-- Resize active window by 50px
+hl.bind("SUPER + SHIFT + up", hl.dsp.window.resize({ x = 0, y = 50, relative = true })) --, { repeating = true })
+hl.bind("SUPER + SHIFT + down", hl.dsp.window.resize({ x = 0, y = -50, relative = true })) --, { repeating = true })
+hl.bind("SUPER + SHIFT + left", hl.dsp.window.resize({ x = -50, y = 0, relative = true })) --, { repeating = true })
+hl.bind("SUPER + SHIFT + right", hl.dsp.window.resize({ x = 50, y = 0, relative = true })) --, { repeating = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
