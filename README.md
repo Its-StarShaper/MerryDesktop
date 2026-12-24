@@ -7,5 +7,7 @@ AI has been used in the making of this project. I do modify some code, although.
 ## Installation
 This is the Git Clone method.
 ```bash
-git clone https://github.com/Its-StarShaper/MerryDesktop && ./MerryDesktop/Installer/install.sh
+git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/Installer/install.sh
 ```
+## Features
+Adaptive. 

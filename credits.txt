@@ -1,0 +1,8 @@
+MerryDesktop Credits! ~  
+  StarShaper (@Its_StarShaper on YouTube | Its-StarShaper on GitHub) ~ Lead developer
+  StarShaper's parents ~ Testers and Feedback
+ - Google Gemini ~ for vibe coding some parts, but the code was anyways modified
+
+Apps used in the project:
+ - Quickshell  (the shell)
+ - Hyprland    (the compositor)
