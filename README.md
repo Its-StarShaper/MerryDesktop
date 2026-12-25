@@ -11,3 +11,5 @@ git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/I
 ```
 ## Features
 Adaptive. Well, not exactly adaptive as in customizable, but reactive.
+
+It has a unique design, where static information is on the top, and reactive information is on the bottom. 
