@@ -49,9 +49,9 @@ Scope {
                         radius: height / 2
                         height: parent.height * 2 / 3
                         width: parent.width * 5/16
-                        anchors.rightMargin: 5
+                        anchors.leftMargin: 5
                         anchors.verticalCenter: parent.verticalCenter
-                        anchors.horizontalCenter: left
+                        anchors.left: parent.left
                         Text {
                             id: hyprWorkspaces
                         }
