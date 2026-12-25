@@ -12,6 +12,8 @@ This is the Git Clone method for installing.
 git clone https://github.com/Its-StarShaper/MerryDesktop.git && cd MerryDesktop/Installer/ && bash install.sh
 ```
 
+You must have JetBrains Mono Nerd Font installed. You could also patch the rice to use another Nerd Font, but we reccomend the JetBrains Mono one.
+
 **The best way to update is really just to reinstall.**
 
 To update *without* reinstalling, you have to use the management installer:
