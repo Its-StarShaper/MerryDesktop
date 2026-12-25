@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Fusion
 import Quickshell.Wayland
-import Colors as color
+import Colors
 
 Rectangle {
 	id: root
@@ -43,8 +43,10 @@ Rectangle {
 		text: {
 			const hours = this.date.getHours().toString().padStart(2, '0');
 			const minutes = this.date.getMinutes().toString().padStart(2, '0');
-			return `${hours}:${minutes}`;
+			const seconds = this.date.getSeconds().toString().padStart(2, '0');
+			return `${hours}:${minutes}:${seconds}`;	
 		}
+		color: Colors.boldGold
 	}
 
 	ColumnLayout {
@@ -100,7 +102,7 @@ Rectangle {
 		Label {
 			visible: root.context.showFailure
 			text: "Incorrect password"
-			color: color.boldRed
+			color: Colors.boldRed
 		}
 	}
 }
