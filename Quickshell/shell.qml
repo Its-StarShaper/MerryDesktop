@@ -12,7 +12,7 @@ import Quickshell.Services.UPower // power
 import Quickshell.Wayland // wayland
 import Quickshell.Widgets // widgets
 import Quickshell.WindowManager
-import Quickshell.Io 
+import Quickshell.Io // Input Output
 import QtQuick
 
 // Import styles
@@ -41,6 +41,19 @@ Scope {
                     height: parent.height
                     width: parent.width
                     border.color: Colors.boldGold
+                    Rectangle {
+                        // Left bubble (workspaces and hypr-stuff idk)
+                        color: Colors.redBow
+                        radius: height / 2
+                        height: parent.height * 2 / 3
+                        width: parent.width * 5/16
+                        
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: left
+                        Text {
+                            id: hyprWorkspaces
+                        }
+                    }
                     Text {
                         id: clock
                         anchors.centerIn: parent
@@ -61,6 +74,14 @@ Scope {
                             running: true
                             repeat: true
                             onTriggered: dateProc.running = true
+                        }
+                    }
+                    Text {
+                        id: battery
+                        anchors.centerIn: parent
+                        Process {
+                            id: batteryCheck
+                            command: ["acpi -b"]
                         }
                     }
                 }
