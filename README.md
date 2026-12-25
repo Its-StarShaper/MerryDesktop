@@ -1,6 +1,8 @@
 # MerryDesktop
 A Linux rice I've been working on. Happy holidays!
 
+This is still VERY UNSTABLE. I'm trying to get all the bugs fixed.
+
 ## AI Usage Disclosure
 AI has been used in the making of this project. I do modify some code, although.
 
