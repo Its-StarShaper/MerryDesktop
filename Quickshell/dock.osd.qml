@@ -614,12 +614,40 @@ Scope {
 			radius: 25
 			border.color: Colors.boldGold
 			border.width: 1
-			Text {
-				anchors.verticalCenter: parent.left
-				font.family: "JetBrainsMono Nerd Font"
-				font.pixelSize: 24
-				text: " Now Playing"
-				color: Colors.boldGold
+			
+			Column {
+    			anchors {
+    				fill: parent
+    				margins: 24
+    			}
+    			Text {
+    				anchors.verticalCenter: parent.left
+    				font.family: "JetBrainsMono Nerd Font"
+    				font.pixelSize: 18
+    				text: " Now Playing"
+    				color: Colors.boldGold
+    			}
+    			Text {
+    				anchors.verticalCenter: parent.left
+    				font.family: "JetBrainsMono Nerd Font"
+    				font.pixelSize: 24
+    				text: "Album Name"
+    				color: Colors.boldGold
+    			}
+                Text {
+    				anchors.verticalCenter: parent.left
+    				font.family: "JetBrainsMono Nerd Font"
+    				font.pixelSize: 36
+    				text: "Song Name"
+    				color: Colors.boldGold
+    			}
+                Text {
+    				anchors.verticalCenter: parent.left
+    				font.family: "JetBrainsMono Nerd Font"
+    				font.pixelSize: 24
+    				text: "Artist Name"
+    				color: Colors.boldGold
+    			}
 			}
 		}
 	}
