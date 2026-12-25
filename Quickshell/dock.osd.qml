@@ -9,9 +9,10 @@ import "Colors"
 
 Scope {
 	id: dockRoot
-
+	
 	property real lastTrackPos: 0
-
+	property bool mediaPopupOpen: false
+	
 	readonly property var activePlayer: {
 		const players = Mpris.players.values;
 		for (let i = 0; i < players.length; i++) {
@@ -469,6 +470,14 @@ Scope {
 						text: ""
 						color: Colors.boldGold
 					}
+					MouseArea {
+						anchors.fill: parent
+						cursorShape: Qt.PointingHandCursor
+						onClicked: {
+							dockRoot.mediaPopupOpen = !dockRoot.mediaPopupOpen;
+							dockRoot.triggerOsd();
+						}
+					}
 				}
 
 				Rectangle {
@@ -585,6 +594,32 @@ Scope {
 						onCanceled: () => dockWindow.isDragging = false
 					}
 				}
+			}
+		}
+	}
+	PanelWindow {
+		id: mediaPlayerRoot
+		visible: dockRoot.mediaPopupOpen
+		color: "transparent"
+		implicitWidth: 400
+		implicitHeight: 600
+		anchors.bottom: true
+		margins.bottom: 48
+		exclusiveZone: 0
+		Rectangle {
+			id: mediaPlayerPopup
+			visible: dockRoot.mediaPopupOpen
+			anchors.fill: parent
+			color: Colors.pineTree
+			radius: 25
+			border.color: Colors.boldGold
+			border.width: 1
+			Text {
+				anchors.verticalCenter: parent.left
+				font.family: "JetBrainsMono Nerd Font"
+				font.pixelSize: 24
+				text: " Now Playing"
+				color: Colors.boldGold
 			}
 		}
 	}
