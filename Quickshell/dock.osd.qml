@@ -680,12 +680,32 @@ Scope {
     			}
                 Row {
                     Rectangle {
+                        color: "transparent"
+                        width: 24
+                        height: 36
+                        Text {
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 20
+                            text: "󰒫"
+                            color: Colors.boldGold
+                        }
+                       
+                        MouseArea {
+                            anchors.fill: parent
+                            enabled: dockRoot.activePlayer?.canTogglePlaying ?? false
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                dockRoot.activePlayer?.togglePlaying();
+                            }
+                        }
+                    }
+                    Rectangle {
     					color: "transparent"
-                        width: 36
+                        width: 24
                         height: 36
     					Text {
     						font.family: "JetBrainsMono Nerd Font"
-    						font.pixelSize: 16
+    						font.pixelSize: 20
     						text: (dockRoot.activePlayer?.isPlaying ?? false) ? "" : ""
     						color: Colors.boldGold
     					}
@@ -696,10 +716,29 @@ Scope {
     						cursorShape: Qt.PointingHandCursor
     						onClicked: {
     							dockRoot.activePlayer?.togglePlaying();
-    							dockRoot.triggerOsd();
     						}
     					}
     				}
+                    Rectangle {
+                        color: "transparent"
+                        width: 24
+                        height: 36
+                        Text {
+                            font.family: "JetBrainsMono Nerd Font"
+                            font.pixelSize: 20
+                            text: "󰒬"
+                            color: Colors.boldGold
+                        }
+                       
+                        MouseArea {
+                            anchors.fill: parent
+                            enabled: dockRoot.activePlayer?.canTogglePlaying ?? false
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                dockRoot.activePlayer?.togglePlaying();
+                            }
+                        }
+                    }
                 }
 			}
 		}	
