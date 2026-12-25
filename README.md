@@ -12,14 +12,14 @@ This is the Git Clone method for installing.
 git clone https://github.com/Its-StarShaper/MerryDesktop.git && cd MerryDesktop/Installer/ && bash install.sh
 ```
 
-To update, you have to use the management installer:
+**The best way to update is really just to reinstall.**
+
+To update *without* reinstalling, you have to use the management installer:
 ```bash
 git clone https://github.com/Its-StarShaper/MerryDesktop.git && cd MerryDesktop/Installer/ && bash ./updatemanagement.sh
 ```
 
-This keeps your config intact, but is likely to cause conflicts.
-
-The best way to update is really just to reinstall.
+This keeps your config intact, but is **likely to cause conflicts**.
 
 ## Features
 Adaptive. Well, not exactly adaptive as in customizable, but reactive.
