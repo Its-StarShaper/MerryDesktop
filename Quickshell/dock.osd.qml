@@ -656,7 +656,7 @@ Scope {
     				width: parent.width
     				wrapMode: Text.Wrap
     				font.family: "JetBrainsMono Nerd Font"
-    				font.pixelSize: 20
+    				font.pixelSize: 15
     				text: dockRoot.activePlayer?.trackAlbum || "Unknown Album"
     				color: Colors.boldGold
     			}
@@ -665,7 +665,7 @@ Scope {
     				width: parent.width
     				wrapMode: Text.Wrap
     				font.family: "JetBrainsMono Nerd Font"
-    				font.pixelSize: 30
+    				font.pixelSize: 25
     				text: dockRoot.activePlayer?.trackTitle || "Nothing Playing"
     				color: Colors.boldGold
     			}
@@ -674,7 +674,7 @@ Scope {
     				width: parent.width
     				wrapMode: Text.Wrap
     				font.family: "JetBrainsMono Nerd Font"
-    				font.pixelSize: 25
+    				font.pixelSize: 20
     				text: dockRoot.activePlayer?.trackArtist || "Unknown Artist"
     				color: Colors.boldGold
     			}
@@ -687,7 +687,7 @@ Scope {
                             font.family: "JetBrainsMono Nerd Font"
                             font.pixelSize: 20
                             text: "󰒫"
-                            color: Colors.boldGold
+                            color: (dockRoot.activePlayer?.canGoPrevious ?? false) ? Colors.boldGold : Colors.redBow
                         }
                        
                         MouseArea {
@@ -695,7 +695,7 @@ Scope {
                             enabled: dockRoot.activePlayer?.canTogglePlaying ?? false
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                dockRoot.activePlayer?.togglePlaying();
+                                dockRoot.activePlayer?.previous();
                             }
                         }
                     }
@@ -727,7 +727,7 @@ Scope {
                             font.family: "JetBrainsMono Nerd Font"
                             font.pixelSize: 20
                             text: "󰒬"
-                            color: Colors.boldGold
+                            color: (dockRoot.activePlayer?.canGoNext ?? false) ? Colors.boldGold : Colors.redBow
                         }
                        
                         MouseArea {
@@ -735,7 +735,7 @@ Scope {
                             enabled: dockRoot.activePlayer?.canTogglePlaying ?? false
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                dockRoot.activePlayer?.togglePlaying();
+                                dockRoot.activePlayer?.next();
                             }
                         }
                     }
