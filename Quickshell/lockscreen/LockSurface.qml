@@ -4,7 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Fusion
 import Quickshell.Wayland
-import Colors
+import "LockSurface"
+import "Colors"
 
 Rectangle {
 	id: root
