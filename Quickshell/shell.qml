@@ -41,6 +41,7 @@ Scope {
                     height: parent.height
                     width: parent.width
                     border.color: Colors.boldGold
+                    anchors.left: parent.left
                     Rectangle {
                         // Left bubble (workspaces and hypr-stuff idk)
                         id: leftBubble
@@ -48,7 +49,7 @@ Scope {
                         radius: height / 2
                         height: parent.height * 2 / 3
                         width: parent.width * 5/16
-                        
+                        anchors.rightMargin: 5
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.horizontalCenter: left
                         Text {
@@ -90,13 +91,16 @@ Scope {
 
                     Rectangle {
                         id: rightBubble
-                        color: Colors.redBow // after setting this to merryGreen, I was right, quickshell just doesn't want to move this bubble to the right.
+                        color: Colors.merryGreen // after setting this to merryGreen, I was right, quickshell just doesn't want to move this bubble to the right.
                         radius: height / 2
                         height: parent.height * 2 / 3
                         width: parent.width * 5/16
                         
                         anchors.verticalCenter: parent.verticalCenter
-                        anchors.horizontalCenter: right // stop being stubborn quickshell move this bubble to the right >:(
+                        // anchors.horizontalCenter: right // stop being stubborn quickshell move this bubble to the right >:(
+                        // anchors.left: parent.width * 2/3
+                        anchors.right: parent.right
+                        anchors.rightMargin: 5 // optional spacing from the right edge
                     }
                     Text {
                         id: battery
