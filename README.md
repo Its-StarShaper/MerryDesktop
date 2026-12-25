@@ -7,12 +7,12 @@ AI has been used in the making of this project. I do modify some code, although.
 ## Installation & Updating
 This is the Git Clone method for installing.
 ```bash
-git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/Installer/install.sh
+git clone https://github.com/Its-StarShaper/MerryDesktop.git && cd MerryDesktop/Installer/ && bash install.sh
 ```
 
 To update, you have to use the management installer:
 ```bash
-git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/Installer/updatemanagement.sh
+git clone https://github.com/Its-StarShaper/MerryDesktop.git && cd MerryDesktop/Installer/ && bash ./updatemanagement.sh
 ```
 
 This keeps your config intact, but is likely to cause conflicts.
