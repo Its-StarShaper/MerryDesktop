@@ -10,4 +10,4 @@ This is the Git Clone method.
 git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/Installer/install.sh
 ```
 ## Features
-Adaptive. 
+Adaptive. Well, not exactly adaptive as in customizable, but reactive.
