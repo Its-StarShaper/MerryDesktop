@@ -28,7 +28,7 @@ Scope {
                 // property
                 required property var modelData
 
-                color: "#00000000"
+                color: "#00000000" // transperent
                 
                 margins.top: 5
                 margins.left: 5
@@ -87,7 +87,17 @@ Scope {
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
-                    
+
+                    Rectangle {
+                        id: rightBubble
+                        color: Colors.redBow // after setting this to merryGreen, I was right, quickshell just doesn't want to move this bubble to the right.
+                        radius: height / 2
+                        height: parent.height * 2 / 3
+                        width: parent.width * 5/16
+                        
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: right // stop being stubborn quickshell move this bubble to the right >:(
+                    }
                     Text {
                         id: battery
                         anchors.centerIn: parent
