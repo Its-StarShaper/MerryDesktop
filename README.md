@@ -4,11 +4,21 @@ A Linux rice I've been working on. Happy holidays!
 ## AI Usage Disclosure
 AI has been used in the making of this project. I do modify some code, although.
 
-## Installation
-This is the Git Clone method.
+## Installation & Updating
+This is the Git Clone method for installing.
 ```bash
 git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/Installer/install.sh
 ```
+
+To update, you have to use the management installer:
+```bash
+git clone https://github.com/Its-StarShaper/MerryDesktop.git && ./MerryDesktop/Installer/updatemanagement.sh
+```
+
+This keeps your config intact, but is likely to cause conflicts.
+
+The best way to update is really just to reinstall.
+
 ## Features
 Adaptive. Well, not exactly adaptive as in customizable, but reactive.
 
