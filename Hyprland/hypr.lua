@@ -31,6 +31,7 @@ local lockscreen = "qs -p \"/opt/merrydesktop/shell/lockscreen/shell.qml\""
 hl.on("hyprland.start", function ()
     hl.dsp.exec_cmd(shell)
     hl.dsp.exec_cmd(osdDock)
+    hl.dsp.workspace.toggle_special("magic")
 end)
 
 
