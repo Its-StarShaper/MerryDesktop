@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
+import Quickshell.Widgets
 
 import "Colors"
 
@@ -37,10 +38,19 @@ Scope {
 	readonly property bool micMuted: micAudio?.muted ?? false
 	readonly property real micVolume: micAudio?.volume ?? 0
 
+	
+	property list<MprisPlayer> activePlayers: []
+
 	PwObjectTracker {
 		objects: [ dockRoot.sinkNode, dockRoot.micNode ]
 	}
 
+	function updateActivity(player) {
+        activePlayers = activePlayers.filter(p => p !== player)
+        if (player.playbackState !== MprisPlaybackState.Stopped)
+            activePlayers.unshift(player)
+	}
+	
 	function setSinkVolume(val: real): void {
 		if (!sinkAudio) return;
 		sinkAudio.volume = Math.max(0, Math.min(1, val));
@@ -616,9 +626,11 @@ Scope {
 			border.width: 1
 			
 			Column {
+			    spacing: 3
     			anchors {
     				fill: parent
     				margins: 24
+                    topMargin: 15
     			}
     			Text {
     				anchors.verticalCenter: parent.left
@@ -627,28 +639,69 @@ Scope {
     				text: " Now Playing"
     				color: Colors.boldGold
     			}
+                ClippingRectangle { // the album art
+                	width: parent.width
+                	height: width
+                	radius: 16
+                	color: Colors.redBow
+                	Image {
+                		anchors.fill: parent
+                		source: dockRoot.activePlayer?.trackArtUrl ?? ""
+                		fillMode: Image.PreserveAspectCrop
+                		visible: status === Image.Ready
+                	}
+                }
+           
     			Text {
-    				anchors.verticalCenter: parent.left
+    				width: parent.width
+    				wrapMode: Text.Wrap
     				font.family: "JetBrainsMono Nerd Font"
-    				font.pixelSize: 24
-    				text: "Album Name"
+    				font.pixelSize: 20
+    				text: dockRoot.activePlayer?.trackAlbum || "Unknown Album"
     				color: Colors.boldGold
     			}
-                Text {
-    				anchors.verticalCenter: parent.left
+           
+    			Text {
+    				width: parent.width
+    				wrapMode: Text.Wrap
     				font.family: "JetBrainsMono Nerd Font"
-    				font.pixelSize: 36
-    				text: "Song Name"
+    				font.pixelSize: 30
+    				text: dockRoot.activePlayer?.trackTitle || "Nothing Playing"
     				color: Colors.boldGold
     			}
-                Text {
-    				anchors.verticalCenter: parent.left
+           
+    			Text {
+    				width: parent.width
+    				wrapMode: Text.Wrap
     				font.family: "JetBrainsMono Nerd Font"
-    				font.pixelSize: 24
-    				text: "Artist Name"
+    				font.pixelSize: 25
+    				text: dockRoot.activePlayer?.trackArtist || "Unknown Artist"
     				color: Colors.boldGold
     			}
+                Row {
+                    Rectangle {
+    					color: "transparent"
+                        width: 36
+                        height: 36
+    					Text {
+    						font.family: "JetBrainsMono Nerd Font"
+    						font.pixelSize: 16
+    						text: (dockRoot.activePlayer?.isPlaying ?? false) ? "" : ""
+    						color: Colors.boldGold
+    					}
+           
+    					MouseArea {
+    						anchors.fill: parent
+    						enabled: dockRoot.activePlayer?.canTogglePlaying ?? false
+    						cursorShape: Qt.PointingHandCursor
+    						onClicked: {
+    							dockRoot.activePlayer?.togglePlaying();
+    							dockRoot.triggerOsd();
+    						}
+    					}
+    				}
+                }
 			}
-		}
+		}	
 	}
 }
