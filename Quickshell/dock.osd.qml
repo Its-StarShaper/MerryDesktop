@@ -639,6 +639,7 @@ Scope {
                 	height: width
                 	radius: 16
                 	color: Colors.redBow
+                    border.color: Colors.boldGold
                 	Image {
                 		anchors.fill: parent
                 		source: dockRoot.activePlayer?.trackArtUrl ?? ""
@@ -736,86 +737,86 @@ Scope {
                     }
                 }
                 Item {
-	width: parent.width
-	height: 16
-                
-	Connections {
-		target: dockRoot.activePlayer
-		function onPositionChanged() {
-			const p = dockRoot.activePlayer;
-			if (!p) {
-				dockRoot.lastTrackPos = 0;
-				mediaDragPopup.dragRatio = 0;
-				return;
-			}
-			if (p.position + 1500000 < dockRoot.lastTrackPos) {
-				mediaDragPopup.dragRatio = mediaDragPopup.pressed ? mediaDragPopup.dragRatio : 0;
-			}
-			dockRoot.lastTrackPos = p.position;
-		}
-		function onSeeked() {
-			if (!mediaDragPopup.pressed && dockRoot.activePlayer) {
-				dockRoot.lastTrackPos = dockRoot.activePlayer.position;
-				mediaDragPopup.dragRatio = dockRoot.trackRatio;
-			}
-		}
-	}
-                
-	Timer {
-		interval: 1000
-		repeat: true
-		running: dockRoot.mediaPopupOpen && (dockRoot.activePlayer?.isPlaying ?? false)
-		onTriggered: {
-			if (dockRoot.activePlayer) {
-				dockRoot.activePlayer.positionChanged();
-			}
-		}
-	}
-                
-	Rectangle {
-		anchors.verticalCenter: parent.verticalCenter
-		width: parent.width
-		height: 8
-		radius: height / 2
-		color: Colors.redBow
-                
-		Rectangle {
-			anchors {
-				left: parent.left
-				top: parent.top
-				bottom: parent.bottom
-			}
-			width: parent.width * (mediaDragPopup.pressed ? mediaDragPopup.dragRatio : dockRoot.trackRatio)
-			radius: parent.radius
-			color: Colors.boldGold
-		}
-	}
-                
-	MouseArea {
-		id: mediaDragPopup
-		anchors.fill: parent
-		enabled: dockRoot.activePlayer?.canSeek ?? false
-		cursorShape: Qt.PointingHandCursor
-		property real dragRatio: dockRoot.trackRatio
-                
-		function seekToRatio(ratio: real): void {
-			const clamped = Math.max(0, Math.min(1, ratio));
-			dragRatio = clamped;
-			if (dockRoot.activePlayer && dockRoot.activePlayer.canSeek && dockRoot.activePlayer.length > 0) {
-				dockRoot.activePlayer.position = clamped * dockRoot.activePlayer.length;
-			}
-		}
-                
-		onPressed: (mouse) => {
-			dockWindow.isDragging = true;
-			seekToRatio(mouse.x / width);
-		}
-		onPositionChanged: (mouse) => {
-			if (pressed) seekToRatio(mouse.x / width);
-		}
-		onReleased: () => dockWindow.isDragging = false
-		onCanceled: () => dockWindow.isDragging = false
-	}
+                	width: parent.width
+                	height: 16
+                                
+                	Connections {
+                		target: dockRoot.activePlayer
+                		function onPositionChanged() {
+                			const p = dockRoot.activePlayer;
+                			if (!p) {
+                				dockRoot.lastTrackPos = 0;
+                				mediaDragPopup.dragRatio = 0;
+                				return;
+                			}
+                			if (p.position + 1500000 < dockRoot.lastTrackPos) {
+                				mediaDragPopup.dragRatio = mediaDragPopup.pressed ? mediaDragPopup.dragRatio : 0;
+                			}
+                			dockRoot.lastTrackPos = p.position;
+                		}
+                		function onSeeked() {
+                			if (!mediaDragPopup.pressed && dockRoot.activePlayer) {
+                				dockRoot.lastTrackPos = dockRoot.activePlayer.position;
+                				mediaDragPopup.dragRatio = dockRoot.trackRatio;
+                			}
+                		}
+                	}
+                                
+                	Timer {
+                		interval: 1000
+                		repeat: true
+                		running: dockRoot.mediaPopupOpen && (dockRoot.activePlayer?.isPlaying ?? false)
+                		onTriggered: {
+                			if (dockRoot.activePlayer) {
+                				dockRoot.activePlayer.positionChanged();
+                			}
+                		}
+                	}
+                                
+                	Rectangle {
+                		anchors.verticalCenter: parent.verticalCenter
+                		width: parent.width
+                		height: 8
+                		radius: height / 2
+                		color: Colors.redBow
+                                
+                		Rectangle {
+                			anchors {
+                				left: parent.left
+                				top: parent.top
+                				bottom: parent.bottom
+                			}
+                			width: parent.width * (mediaDragPopup.pressed ? mediaDragPopup.dragRatio : dockRoot.trackRatio)
+                			radius: parent.radius
+                			color: Colors.boldGold
+                		}
+                	}
+                                
+                	MouseArea {
+                		id: mediaDragPopup
+                		anchors.fill: parent
+                		enabled: dockRoot.activePlayer?.canSeek ?? false
+                		cursorShape: Qt.PointingHandCursor
+                		property real dragRatio: dockRoot.trackRatio
+                                
+                		function seekToRatio(ratio: real): void {
+                			const clamped = Math.max(0, Math.min(1, ratio));
+                			dragRatio = clamped;
+                			if (dockRoot.activePlayer && dockRoot.activePlayer.canSeek && dockRoot.activePlayer.length > 0) {
+                				dockRoot.activePlayer.position = clamped * dockRoot.activePlayer.length;
+                			}
+                		}
+                                
+                		onPressed: (mouse) => {
+                			dockWindow.isDragging = true;
+                			seekToRatio(mouse.x / width);
+                		}
+                		onPositionChanged: (mouse) => {
+                			if (pressed) seekToRatio(mouse.x / width);
+                		}
+                		onReleased: () => dockWindow.isDragging = false
+                		onCanceled: () => dockWindow.isDragging = false
+                	}
                 }
 			}
 		}	
